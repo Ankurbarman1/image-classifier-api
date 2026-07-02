@@ -1,0 +1,2 @@
+# Trained checkpoints (model.pt, *.pth) are git-ignored. Train one with:
+#   train --data-dir data/sample --backbone resnet18 --output models/model.pt

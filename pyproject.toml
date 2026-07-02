@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "image-classifier-api"
+version = "0.1.0"
+description = "Transfer-learning image classifier (ResNet18 / EfficientNet) with a FastAPI inference API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ankur Barman" }]
+keywords = [
+    "pytorch",
+    "torchvision",
+    "transfer-learning",
+    "image-classification",
+    "resnet",
+    "efficientnet",
+    "fastapi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core package has NO third-party dependencies: the config, label-mapping,
+# dataset-discovery and request-validation layers are standard-library only.
+# Heavy installers (torch, torchvision, fastapi) live in optional extras below.
+dependencies = []
+
+[project.optional-dependencies]
+# Training only (CPU or GPU workstation).
+train = [
+    "torch>=2.2,<3",
+    "torchvision>=0.17,<1",
+    "pillow>=10",
+]
+# Serving only (the inference API).
+serve = [
+    "torch>=2.2,<3",
+    "torchvision>=0.17,<1",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pillow>=10",
+]
+# Everything (train + serve).
+all = [
+    "torch>=2.2,<3",
+    "torchvision>=0.17,<1",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pillow>=10",
+]
+# Development / testing (the green-by-default test suite needs only pytest).
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+train = "classifier.train:main"
+serve = "classifier.serve:main"
+
+[project.urls]
+Homepage = "https://github.com/Ankurbarman1/image-classifier-api"
+Repository = "https://github.com/Ankurbarman1/image-classifier-api"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/classifier"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]  # noqa - linting config is optional but documents intent
+line-length = 100
+target-version = "py311"
